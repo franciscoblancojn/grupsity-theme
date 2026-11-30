@@ -4,6 +4,23 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [Sin publicar]
+
+### 🔄 Cambiado
+- Diseño V1, **página del carrito** con la distribución de TeDotamos y los colores de Grupsity:
+  - los productos van en una tarjeta a todo el ancho;
+  - debajo, tres columnas: **Cupón de descuento**, **Calcular envío** (abierta, ya no se pliega) y **Total del carrito** con «Finalizar compra»;
+  - en tablet y celular las tres cajas van una debajo de otra, con el total al final;
+  - el cupón pasa a su propio formulario, con el nonce del carrito (`woocommerce/cart/cart.php`);
+  - el resumen ya no acompaña el scroll.
+- Textos del carrito: «¿Tienes un cupón?» → «Cupón de descuento». En celular, «Your Cart Items» → «Productos en tu carrito».
+- Diseño V1, versión móvil: el panel **«Categorías»** de la barra inferior tiene ahora la misma forma que el desplegable «Categorías» de escritorio:
+  - cabecera blanca con «Categorías»;
+  - cada categoría con su ícono en un cuadro verde claro y una flecha › que gira al abrir (antes un «+»);
+  - la categoría abierta, resaltada en gris claro con el nombre en verde;
+  - los submenús en una caja blanca, con «Ver todo … →» en verde arriba y el número de productos junto a cada subcategoría;
+  - «Ver toda la tienda» con el cuadro verde lleno.
+
 ## [1.0.31] - 2026-11-27
 
 ### ✨ Añadido

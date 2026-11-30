@@ -4101,32 +4101,18 @@ body.grupsity-design-v1 .notifyjs-martfury-base .close:hover {
 }
 
 /* ==========================================================================
-   Carrito (página), como el checkout: productos en una tarjeta a la izquierda y el resumen
-   (subtotal, envío, total y «Finalizar compra») en otra a la derecha que acompaña el scroll.
-   Precio rebajado como en la ficha (actual en negro, anterior en rojo tachado), cantidad en
-   una caja redondeada, cupón en línea y la calculadora de envío plegada en su tarjeta.
-   Solo el carrito clásico de WooCommerce (form.woocommerce-cart-form).
+   Carrito (página), como en TeDotamos: los productos en una tarjeta a todo el ancho y debajo
+   tres columnas: cupón de descuento | calcular envío (abierta) | total con «Finalizar compra».
+   Precio rebajado como en la ficha (actual en negro, anterior en rojo tachado) y cantidad en
+   una caja redondeada. Solo el carrito clásico de WooCommerce (form.woocommerce-cart-form).
    ========================================================================== */
 
 body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 380px;
-	column-gap: 28px;
-	align-items: start;
 	margin-top: 8px;
 }
 
-body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce > * {
-	grid-column: 1 / -1;
-	min-width: 0;
-}
-
 body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce > form.woocommerce-cart-form {
-	grid-column: 1;
-}
-
-body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce > .cart-collaterals {
-	grid-column: 2;
+	margin-bottom: 24px;
 }
 
 /* Tarjeta de productos */
@@ -4390,33 +4376,20 @@ body.grupsity-design-v1.woocommerce-cart .woocommerce table.shop_table.cart td.a
 	cursor: default;
 }
 
-/* Cupón en línea */
-body.grupsity-design-v1.woocommerce-cart form.woocommerce-cart-form > .row {
-	margin: 18px 0 0;
-	padding-top: 18px;
-	border-top: 1px dashed var(--g-line);
-}
-
-body.grupsity-design-v1.woocommerce-cart form.woocommerce-cart-form .col-coupon {
-	float: none;
-	width: 100%;
-	padding: 0;
-}
-
+/* Cupón de descuento (primera columna, en su propio formulario) */
 body.grupsity-design-v1.woocommerce-cart .woocommerce .coupon {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
-	max-width: 520px;
 	margin: 0;
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .coupon label {
 	flex: 1 0 100%;
-	margin: 0;
+	margin: 0 0 6px;
 	color: var(--g-ink);
-	font-size: 15px;
-	font-weight: 700;
+	font-size: 17px;
+	font-weight: 800;
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .coupon label::after {
@@ -4454,12 +4427,31 @@ body.grupsity-design-v1.woocommerce-cart .cart-collaterals .woocommerce-shipping
 	box-shadow: 0 0 0 3px rgba(147, 183, 0, 0.2);
 }
 
-/* Columna derecha: resumen primero y la calculadora de envío debajo */
+/* Debajo de los productos: cupón | calcular envío | total (una columna en tablet y celular) */
 body.grupsity-design-v1.woocommerce-cart .cart-collaterals > .row {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+	gap: 24px;
 	margin: 0;
+}
+
+body.grupsity-design-v1.woocommerce-cart .cart-collaterals > .row::before,
+body.grupsity-design-v1.woocommerce-cart .cart-collaterals > .row::after {
+	display: none;
+}
+
+/* Sin calculadora de envío (o sin cupón) el total sigue en la última columna */
+body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-colla:has(.cart_totals) {
+	grid-column: 3;
+}
+
+body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-coupon form,
+body.grupsity-design-v1.woocommerce-cart .cart-collaterals .woocommerce-shipping-calculator {
+	padding: 22px 24px 24px;
+	border: 1px solid var(--g-line);
+	border-radius: 14px;
+	background: var(--g-paper);
 }
 
 body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-colla {
@@ -4472,9 +4464,6 @@ body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-colla:not(:has(*
 	display: none;
 }
 
-body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-colla:has(.cart_totals) {
-	order: -1;
-}
 
 body.grupsity-design-v1.woocommerce-cart .cart-collaterals .cart_totals,
 body.grupsity-design-v1.woocommerce-cart .cart-collaterals .woocommerce-shipping-calculator {
@@ -4599,19 +4588,23 @@ body.grupsity-design-v1.woocommerce-cart .cart_totals .wc-proceed-to-checkout .c
 	color: var(--g-ink);
 }
 
-/* Calculadora de envío: plegada, se abre con «Calcular envío» (Martfury la dejaba siempre abierta) */
+/* Calculadora de envío: abierta, con «Calcular envío» como título (como en TeDotamos) */
 body.grupsity-design-v1.woocommerce-cart .cart-collaterals .woocommerce-shipping-calculator {
 	margin: 0;
-	padding: 0 20px;
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .shipping-calculator-button {
 	display: block;
-	margin: 0;
-	padding: 16px 24px 16px 0;
+	margin: 0 0 16px;
+	padding: 0;
 	color: var(--g-ink);
-	font-size: 15px;
-	font-weight: 700;
+	font-size: 17px;
+	font-weight: 800;
+	pointer-events: none;
+}
+
+body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .shipping-calculator-button::after {
+	display: none !important;
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .shipping-calculator-button::after {
@@ -4623,12 +4616,10 @@ body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocomm
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .shipping-calculator-form {
-	display: none !important;
-	padding-bottom: 18px;
-}
-
-body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .shipping-calculator-form[style*="block"] {
 	display: block !important;
+	height: auto !important;
+	margin: 0;
+	padding: 0;
 }
 
 body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocommerce-shipping-calculator .form-row {
@@ -4680,22 +4671,15 @@ body.grupsity-design-v1.woocommerce-cart .woocommerce .cart-collaterals .woocomm
 	line-height: 46px;
 }
 
-/* Escritorio: el resumen acompaña el scroll (debajo de la fila fija del buscador) */
-@media (min-width: 992px) {
-	body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce > .cart-collaterals {
-		position: sticky;
-		top: 120px;
-	}
-
-	body.admin-bar.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce > .cart-collaterals {
-		top: 152px;
-	}
-}
-
-/* Tablet: una sola columna */
+/* Tablet y celular: las tres cajas una debajo de otra, el total al final */
 @media (max-width: 991px) {
-	body.grupsity-design-v1.woocommerce-cart .entry-content > .woocommerce {
-		display: block;
+	body.grupsity-design-v1.woocommerce-cart .cart-collaterals > .row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	body.grupsity-design-v1.woocommerce-cart .cart-collaterals .col-colla:has(.cart_totals) {
+		grid-column: auto;
 	}
 
 	body.grupsity-design-v1.woocommerce-cart form.woocommerce-cart-form {
@@ -6000,38 +5984,180 @@ body.grupsity-design-v1.woocommerce-order-received .woocommerce-order .woocommer
 
 /* ==========================================================================
    Versión móvil: panel «Categorías» de la barra inferior con las categorías de producto
-   (Grupsity_Design_V1::mobile_category_menu). Ícono en el primer nivel, «Ver todo …» al
-   principio de cada submenú y «Ver toda la tienda» al final.
+   (Grupsity_Design_V1::mobile_category_menu), con la misma forma que el desplegable
+   «Categorías» del header de escritorio: ícono en un cuadro verde claro, flecha › que gira
+   al abrir, «Ver todo … →» en verde al inicio de cada submenú, número de productos y
+   «Ver toda la tienda» con el cuadro verde lleno. El «+» que añade el JS de Martfury
+   (.toggle-menu-children) se cambia por la flecha.
    ========================================================================== */
 
-body.grupsity-design-v1 .gv1-mcats a {
+body.grupsity-design-v1 #mf-category-mobile-nav .mobile-nav-header {
+	padding: 16px 18px;
+	border-bottom: 1px solid var(--g-line);
+	background: var(--g-paper) !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav .mobile-nav-header .mobile-nav-header__title,
+body.grupsity-design-v1 #mf-category-mobile-nav .mobile-nav-header .mobile-nav-header__title a,
+body.grupsity-design-v1 #mf-category-mobile-nav .mobile-nav-header .close-mobile-nav {
+	color: var(--g-ink) !important;
+	font-size: 18px !important;
+	font-weight: 800 !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats {
+	margin: 0;
+	padding: 10px !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li {
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 12px;
+	background: transparent !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li.active {
+	background: var(--g-surface) !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li > a {
 	display: flex !important;
 	align-items: center;
 	gap: 12px;
-}
-
-body.grupsity-design-v1 .gv1-mcats > li > a {
+	min-height: 54px;
+	padding: 10px 44px 10px 10px !important;
+	border-radius: 12px;
+	color: var(--g-ink) !important;
+	font-size: 15px;
 	font-weight: 600;
 }
 
-body.grupsity-design-v1 .gv1-mcats .gv1-icon {
-	flex: 0 0 auto;
-	width: 22px;
-	height: 22px;
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li.active > a {
+	color: var(--g-green-ink) !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav .gv1-mcats__icon {
+	display: inline-flex;
+	flex: 0 0 38px;
+	align-items: center;
+	justify-content: center;
+	height: 38px;
+	border-radius: 10px;
+	background: var(--g-green-soft);
 	color: var(--g-green-ink);
 }
 
-body.grupsity-design-v1 .gv1-mcats .gv1-mcats__see-all > a {
-	color: var(--g-green-ink) !important;
-	font-weight: 700;
+body.grupsity-design-v1 #mf-category-mobile-nav .gv1-mcats__icon .gv1-icon {
+	width: 20px;
+	height: 20px;
 }
 
-body.grupsity-design-v1 .gv1-mcats .gv1-mcats__all {
-	margin-top: 8px;
-	border-top: 1px solid var(--g-line);
+/* Flecha › en lugar del «+» de Martfury; gira hacia abajo al abrir */
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats li.menu-item-has-children > a > .toggle-menu-children {
+	right: 14px !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
 }
 
-body.grupsity-design-v1 .gv1-mcats .gv1-mcats__all > a {
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats li.menu-item-has-children > a > .toggle-menu-children i {
+	display: none !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats li.menu-item-has-children > a > .toggle-menu-children::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--g-gray);
+	border-bottom: 2px solid var(--g-gray);
+	transform: rotate(-45deg);
+	transition: transform 0.2s ease;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats li.menu-item-has-children.active > a > .toggle-menu-children::after {
+	border-color: var(--g-green-ink);
+	transform: rotate(45deg);
+}
+
+/* Submenús: caja blanca dentro de la fila abierta */
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu {
+	margin: 0 10px 10px !important;
+	padding: 6px 12px !important;
+	border: 1px solid var(--g-line);
+	border-radius: 10px;
+	background: var(--g-paper);
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu ul.sub-menu {
+	margin: 4px 0 6px !important;
+	padding: 4px 10px !important;
+	border: 0;
+	border-left: 2px solid var(--g-green-soft);
+	border-radius: 0;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li {
+	padding: 0 !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li > a {
+	display: flex !important;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 34px 10px 0 !important;
+	color: var(--g-muted) !important;
+	font-size: 14px !important;
+	font-weight: 500;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li > a::after {
+	display: none !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li.menu-item-has-children > a,
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li.active > a {
 	color: var(--g-ink) !important;
-	font-weight: 700;
+	font-weight: 600;
 }
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li.menu-item-has-children > a > .toggle-menu-children {
+	right: 0 !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats .gv1-mcats__count {
+	color: var(--g-gray);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/* «Ver todo …» en verde con flecha, como el título del panel de escritorio */
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats ul.sub-menu li.gv1-mcats__see-all > a {
+	justify-content: space-between;
+	padding-right: 0 !important;
+	border-bottom: 1px solid var(--g-line);
+	color: var(--g-green-ink) !important;
+	font-weight: 700 !important;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats li.gv1-mcats__see-all .gv1-icon {
+	width: 16px;
+	height: 16px;
+}
+
+/* «Ver toda la tienda»: cuadro verde lleno */
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li.gv1-mcats__all {
+	margin-top: 8px !important;
+	padding-top: 8px !important;
+	border-top: 1px solid var(--g-line) !important;
+	border-radius: 0;
+}
+
+body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li.gv1-mcats__all .gv1-mcats__icon {
+	background: var(--g-green);
+	color: var(--g-ink);
+}
+

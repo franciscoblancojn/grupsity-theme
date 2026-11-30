@@ -390,7 +390,7 @@ class Grupsity_Design_V1 {
 		}
 		$out = '<ul class="menu gv1-mcats">' . self::mobile_category_items( $cats, 0 );
 		$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
-		$out .= sprintf( '<li class="menu-item gv1-mcats__all"><a href="%s">%s<span>Ver toda la tienda</span></a></li>', esc_url( $shop ), self::icon( 'bag' ) );
+		$out .= sprintf( '<li class="menu-item gv1-mcats__all"><a href="%s"><span class="gv1-mcats__icon">%s</span><span class="gv1-mcats__name">Ver toda la tienda</span></a></li>', esc_url( $shop ), self::icon( 'bag' ) );
 
 		return $out . '</ul>';
 	}
@@ -400,17 +400,20 @@ class Grupsity_Design_V1 {
 		foreach ( $cats as $cat ) {
 			$link     = get_term_link( $cat );
 			$children = $depth < 2 ? self::child_categories( $cat->term_id ) : array();
-			$icon     = 0 === $depth ? self::icon( self::category_icon( $cat ) ) : '';
+			$icon     = 0 === $depth ? '<span class="gv1-mcats__icon">' . self::icon( self::category_icon( $cat ) ) . '</span>' : '';
+			$count    = $depth > 0 && ! $children ? sprintf( ' <span class="gv1-mcats__count">(%d)</span>', (int) $cat->count ) : '';
 			$out     .= sprintf(
-				'<li class="menu-item%s"><a href="%s">%s<span>%s</span></a>',
+				'<li class="menu-item gv1-mcats__d%d%s"><a href="%s">%s<span class="gv1-mcats__name">%s%s</span></a>',
+				$depth,
 				$children ? ' menu-item-has-children' : '',
 				esc_url( $link ),
 				$icon,
-				esc_html( $cat->name )
+				esc_html( $cat->name ),
+				$count
 			);
 			if ( $children ) {
 				$out .= '<ul class="sub-menu">';
-				$out .= sprintf( '<li class="menu-item gv1-mcats__see-all"><a href="%s"><span>Ver todo %s</span></a></li>', esc_url( $link ), esc_html( $cat->name ) );
+				$out .= sprintf( '<li class="menu-item gv1-mcats__see-all"><a href="%s"><span class="gv1-mcats__name">Ver todo %s</span>%s</a></li>', esc_url( $link ), esc_html( $cat->name ), self::icon( 'arrow' ) );
 				$out .= self::mobile_category_items( $children, $depth + 1 );
 				$out .= '</ul>';
 			}

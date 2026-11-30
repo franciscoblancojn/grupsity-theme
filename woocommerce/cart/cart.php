@@ -188,27 +188,31 @@ do_action( 'woocommerce_before_cart' ); ?>
         </tbody>
     </table>
 	<?php do_action( 'woocommerce_after_cart_table' ); ?>
-	<?php if ( wc_coupons_enabled() ) { ?>
-        <div class="row">
-            <div class="col-md-4 col-sm-12 col-coupon">
-                <div class="coupon">
-                    <label for="coupon_code"><?php esc_html_e( 'Coupon Discount', 'martfury' ); ?></label>
-                    <input type="text" name="coupon_code" class="input-text" id="coupon_code" value=""
-                           placeholder="<?php esc_attr_e( 'Coupon code', 'martfury' ); ?>"/>
-                    <input type="submit" class="button" name="apply_coupon"
-                           value="<?php esc_attr_e( 'Apply coupon', 'martfury' ); ?>"/>
-					<?php do_action( 'woocommerce_cart_coupon' ); ?>
-                </div>
-            </div>
-        </div>
-	<?php } ?>
 </form>
 <?php do_action( 'woocommerce_before_cart_collaterals' ); ?>
 <div class="cart-collaterals">
     <div class="row">
-        <div class="col-md-4 col-sm-12 col-colla">
-
-        </div>
+		<?php
+		// Grupsity: el cupón va en su propio formulario, en la primera columna de cart-collaterals
+		// (como en TeDotamos): cupón | calcular envío | total. Lleva el nonce del carrito para que
+		// WooCommerce acepte el envío normal del formulario (el AJAX de cart.js solo intercepta
+		// los formularios hijos directos de div.woocommerce).
+		if ( wc_coupons_enabled() ) {
+			?>
+            <div class="col-md-4 col-sm-12 col-colla col-coupon">
+                <form class="woocommerce-cart-form-coupon_code" action="<?php echo esc_url( wc_get_cart_url() ); ?>" method="post">
+                    <div class="coupon">
+                        <label for="coupon_code"><?php esc_html_e( 'Coupon Discount', 'martfury' ); ?></label>
+                        <input type="text" name="coupon_code" class="input-text" id="coupon_code" value=""
+                               placeholder="<?php esc_attr_e( 'Coupon code', 'martfury' ); ?>"/>
+                        <input type="submit" class="button" name="apply_coupon"
+                               value="<?php esc_attr_e( 'Apply coupon', 'martfury' ); ?>"/>
+						<?php do_action( 'woocommerce_cart_coupon' ); ?>
+						<?php wp_nonce_field( 'woocommerce-cart', 'woocommerce-cart-nonce' ); ?>
+                    </div>
+                </form>
+            </div>
+		<?php } ?>
 
 		<?php
 		$cart_class = 'col-md-8 col-sm-12 col-colla';

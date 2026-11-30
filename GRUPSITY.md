@@ -29,6 +29,7 @@ Se actualiza solo desde nuestro repo: `https://github.com/franciscoblancojn/grup
 | `inc/mobile/layout.php` | Filtro `grupsity_mobile_category_menu` en `mobile_category_menu()`: un diseño (V1) puede reemplazar el menú del panel «Categorías» de la versión móvil por las categorías de producto |
 | `inc/functions/header.php` | Filtro `grupsity_department_menu` en `martfury_extra_department()`: un diseño (V1) puede reemplazar la lista del desplegable «Categorías» |
 | `inc/grupsity/class-catalog.php` | Navegación del catálogo (`catalog_nav`: scroll infinito / números / Customizer) vía `martfury_get_option`, y script que sincroniza los campos del filtro de precios con el slider |
+| `woocommerce/cart/cart.php` | El cupón sale del formulario del carrito y va en su propio formulario (con el nonce del carrito), en la primera columna de `cart-collaterals`: cupón · calcular envío · total, como en TeDotamos |
 | `woocommerce/loop/pagination.php` | Scroll infinito: solo el enlace a la página siguiente (`nav` vacío en la última) y `%_%` de WooCommerce 11 expandido. Mismo arreglo que TeDotamos |
 | `css/grupsity.css` | Botón «Cargando más productos» del scroll infinito (con cualquier diseño) |
 | `inc/grupsity/class-product.php` | Ficha de producto: pestañas y «Marca:» en español, oculta Instagram sin token, «Productos relacionados»; con V1, botón de WhatsApp y % de descuento junto al precio |
