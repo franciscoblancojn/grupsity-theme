@@ -50,8 +50,22 @@ class Grupsity_Design_V1 {
 		add_action( 'grupsity_header_nav', array( __CLASS__, 'render_nav' ) );
 		add_filter( 'grupsity_department_menu', array( __CLASS__, 'department_menu' ) );
 		add_filter( 'grupsity_mobile_category_menu', array( __CLASS__, 'mobile_category_menu' ) );
+		add_filter( 'martfury_footer_copyright', array( __CLASS__, 'footer_copyright' ) );
 		add_filter( 'elementor/frontend/widget/should_render', array( __CLASS__, 'hide_home_slider' ), 10, 2 );
 		add_action( 'elementor/frontend/widget/after_render', array( __CLASS__, 'financing_after_slider' ) );
+	}
+
+	/**
+	 * Copyright del footer: el texto de ejemplo guardado («Copyright © 2020») pasa a
+	 * «© <año actual> <nombre del sitio>. Todos los derechos reservados.». Un texto propio no se toca.
+	 */
+	public static function footer_copyright( $text ) {
+		$plain = trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' !== $plain && ! preg_match( '/^Copyright\s*©\s*\d{4}\.?$/u', $plain ) ) {
+			return $text;
+		}
+
+		return sprintf( '&copy; %s %s. Todos los derechos reservados.', esc_html( wp_date( 'Y' ) ), esc_html( get_bloginfo( 'name' ) ) );
 	}
 
 	public static function get( $key ) {
@@ -112,6 +126,17 @@ class Grupsity_Design_V1 {
 				return ! $value || 'Shop By Department' === $value ? 'Categorías' : $value;
 			case 'custom_search_text':
 				return ! $value || "I'm shopping for..." === $value ? 'Busca tu marca favorita' : $value;
+			case 'footer_payment_images':
+				// martfury_footer_payments() no salta las imágenes vacías (la condición usa && en
+				// lugar de ||) e imprime <img src="">: en el footer salía un punto blanco.
+				return is_array( $value ) ? array_values(
+					array_filter(
+						$value,
+						function ( $image ) {
+							return is_array( $image ) && ! empty( $image['image'] );
+						}
+					)
+				) : $value;
 			case 'navigation_cat_panel_mobile_title':
 				return ! $value || 'Shop By Departments' === $value ? 'Categorías' : $value;
 			case 'navigation_home_mobile':

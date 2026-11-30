@@ -1393,6 +1393,117 @@ body.grupsity-design-v1 .site-footer .footer-payments img {
 	background: var(--g-paper);
 }
 
+/* Footer en la versión móvil (Martfury): margen lateral de 16 px (el contenedor y los widgets
+   quedaban pegados al borde), contacto arriba, «Enlaces rápidos / Compañía / Nuestras políticas»
+   como acordeón con línea y flecha verde, copyright centrado y aire al final para que la barra
+   inferior fija (Inicio, Categorías…) no lo tape. */
+body.grupsity-design-v1.mobile-version .site-footer .footer-content {
+	padding: 36px 0 8px;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets {
+	padding: 0 16px !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar {
+	margin: 0 !important;
+	padding: 0 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar:last-child {
+	border-bottom: 0 !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar .widget {
+	margin: 0 !important;
+}
+
+/* Contacto (primer bloque): abierto, con aire debajo */
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar.footer-1 {
+	padding-bottom: 24px !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar.footer-1 .widget + .widget {
+	margin-top: 16px !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .footer-sidebar.footer-1 .widget-title {
+	margin-bottom: 14px !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .primary-color,
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets h3.primary-color {
+	margin: 6px 0 10px !important;
+	font-size: 22px !important;
+}
+
+/* Acordeones */
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu .widget-title {
+	display: flex;
+	align-items: center;
+	min-height: 56px;
+	margin: 0 !important;
+	padding: 0 32px 0 0 !important;
+	cursor: pointer;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu .widget-title::after {
+	content: "" !important;
+	right: 6px !important;
+	width: 9px;
+	height: 9px;
+	border-right: 2px solid var(--g-green);
+	border-bottom: 2px solid var(--g-green);
+	font-size: 0 !important;
+	transform: translateY(-70%) rotate(45deg) !important;
+	transition: transform 0.2s ease;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu .widget-title.active::after {
+	transform: translateY(-30%) rotate(-135deg) !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu ul.menu {
+	margin: 0;
+	padding: 0 0 14px;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu li {
+	margin: 0 !important;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-widgets .widget.widget_nav_menu li a {
+	display: block;
+	padding: 8px 0;
+	font-size: 14px;
+}
+
+/* Copyright y medios de pago centrados, con espacio para la barra inferior fija */
+body.grupsity-design-v1.mobile-version .site-footer .footer-bottom {
+	padding: 18px 16px 84px !important;
+	text-align: center;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-bottom .footer-row {
+	justify-content: center;
+	gap: 10px;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-bottom .footer-row > [class*="col-"] {
+	padding: 0 !important;
+	text-align: center;
+}
+
+body.grupsity-design-v1.mobile-version .site-footer .footer-payments ul.payments {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
 /* Cajas de boletín y servicios antes del footer (layout 4) */
 body.grupsity-design-v1 .footer-newsletter input,
 body.grupsity-design-v1 .footer-newsletter .newsletter-form input {

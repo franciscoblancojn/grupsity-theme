@@ -4,6 +4,18 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.1.1] - 2026-11-30
+
+### 🔄 Cambiado
+- Diseño V1, **footer en celular**:
+  - margen lateral de 16 px (antes el texto y las flechas iban pegados al borde);
+  - «Enlaces rápidos», «Compañía» y «Nuestras políticas» como acordeón, con línea entre bloques y flecha verde que gira al abrir;
+  - copyright centrado, con aire al final para que la barra inferior fija no lo tape.
+- Diseño V1, footer: el copyright de ejemplo «Copyright © 2020» pasa a «© <año actual> Grupsity.Com. Todos los derechos reservados.». Un texto propio del Personalizador no se toca.
+
+### 🐛 Corregido
+- Diseño V1, footer: **punto blanco suelto** bajo el copyright. Era una imagen de medios de pago vacía (`<img src="">`), porque `martfury_footer_payments()` no salta las vacías. Ahora se descartan las que no tienen imagen.
+
 ## [1.1.0] - 2026-11-30
 
 ### 🔄 Cambiado
