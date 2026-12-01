@@ -4,7 +4,7 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
-## [Sin publicar]
+## [1.2.5] - 2026-12-01
 
 ### 🐛 Corregido
 - Buscador de la cabecera: seguía diciendo «I'm shopping for...». El valor por defecto llega con el apóstrofo como entidad (`I&#039;m`) y no se reconocía; ahora sale «Busca tu marca favorita».
