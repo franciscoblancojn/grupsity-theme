@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.2] - 2026-11-30
+
+### 🔄 Cambiado
+- Página de categorías: se suma la sección **Ofertas** (Ofertas 5 %, 10 %, 15 %, 20 %) después de Joyas, en la lista por defecto (`Ofertas|oferta`).
+
 ## [1.2.1] - 2026-11-30
 
 ### 🐛 Corregido

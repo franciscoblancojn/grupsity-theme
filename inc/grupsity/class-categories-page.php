@@ -25,7 +25,7 @@ class Grupsity_Categories_Page {
 
 	const TEMPLATE = 'grupsity-categorias.php';
 
-	const DEFAULT_SECTIONS = "Relojes para Hombre|hombre\nRelojes para Dama|mujer\nJoyas|joyas";
+	const DEFAULT_SECTIONS = "Relojes para Hombre|hombre\nRelojes para Dama|mujer\nJoyas|joyas\nOfertas|oferta";
 
 	public static function init() {
 		add_filter( 'theme_page_templates', array( __CLASS__, 'register_template' ) );
