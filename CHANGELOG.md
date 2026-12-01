@@ -4,6 +4,19 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [Sin publicar]
+
+### ✨ Añadido
+- Diseño V1, **página de categorías** (`/tienda/categorias/`), como la de TeDotamos:
+  - arriba, el texto de la página y los botones «Ver todos los productos» y «Ofertas»;
+  - una tarjeta por sección (**Relojes para Hombre**, **Relojes para Dama**, **Joyas**) con imagen, ícono, número de productos (con subcategorías) y las subcategorías como etiquetas;
+  - plantilla de página «Categorías (Grupsity)»;
+  - se crea con el botón **Apariencia → Grupsity → General → «Crear página Categorías»**;
+  - las secciones se cambian en «Página de categorías» (`Título|slug`, una por línea);
+  - la imagen es la de la categoría o, si no tiene, la del producto más reciente.
+- Cuando la página existe, el último enlace del desplegable «Categorías» y del panel de celular pasa de «Ver toda la tienda» a **«Ver todas las categorías»**. En la portada, los enlaces a `/tienda/` llevan a esa página.
+- Barra de menú V1: enlace especial `{categorias}`.
+
 ## [1.1.1] - 2026-11-30
 
 ### 🔄 Cambiado

@@ -6272,3 +6272,265 @@ body.grupsity-design-v1 #mf-category-mobile-nav ul.gv1-mcats > li.gv1-mcats__all
 	color: var(--g-ink);
 }
 
+
+/* ==========================================================================
+   Página de categorías (/tienda/categorias/, Grupsity_Categories_Page), como la de TeDotamos:
+   texto y botones arriba, y una tarjeta por sección (Relojes para Hombre, Relojes para Dama,
+   Joyas…) con imagen, ícono, número de productos y las subcategorías como etiquetas.
+   ========================================================================== */
+
+body.grupsity-design-v1.gv1-categories-page .gv1-cpage {
+	padding: 8px 0 56px;
+}
+
+body.grupsity-design-v1 .gv1-cpage__intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 0 0 28px;
+	padding: 22px 24px;
+	border: 1px solid var(--g-line);
+	border-radius: 14px;
+	background: var(--g-surface);
+}
+
+body.grupsity-design-v1 .gv1-cpage__text,
+body.grupsity-design-v1 .gv1-cpage__text p {
+	margin: 0;
+	color: var(--g-muted);
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+body.grupsity-design-v1 .gv1-cpage__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 46px;
+	padding: 0 20px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none !important;
+	transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn .gv1-icon {
+	width: 18px;
+	height: 18px;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn--primary {
+	background: var(--g-green);
+	color: var(--g-ink) !important;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn--primary:hover {
+	background: var(--g-ink);
+	color: var(--g-paper) !important;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn--ghost {
+	border-color: var(--g-ink);
+	background: var(--g-paper);
+	color: var(--g-ink) !important;
+}
+
+body.grupsity-design-v1 .gv1-cpage__btn--ghost:hover {
+	border-color: var(--g-green);
+	background: var(--g-green-soft);
+}
+
+/* Tarjetas: se estiran para ocupar el ancho (3 secciones = 3 columnas) */
+body.grupsity-design-v1 .gv1-cats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	align-items: start;
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.grupsity-design-v1 .gv1-cats__card {
+	overflow: hidden;
+	margin: 0;
+	border: 1px solid var(--g-line);
+	border-radius: 14px;
+	background: var(--g-paper);
+	box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.grupsity-design-v1 .gv1-cats__card:hover {
+	border-color: var(--g-green);
+	box-shadow: 0 14px 34px rgba(17, 24, 39, 0.12);
+}
+
+body.grupsity-design-v1 .gv1-cats__main {
+	display: block;
+	color: var(--g-ink) !important;
+	text-decoration: none !important;
+}
+
+body.grupsity-design-v1 .gv1-cats__img {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	background: var(--g-thumb);
+}
+
+body.grupsity-design-v1 .gv1-cats__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	padding: 16px;
+	transition: transform 0.5s ease;
+}
+
+body.grupsity-design-v1 .gv1-cats__main:hover .gv1-cats__img img {
+	transform: scale(1.05);
+}
+
+body.grupsity-design-v1 .gv1-cats__body {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 18px;
+	border-top: 1px solid var(--g-line);
+}
+
+body.grupsity-design-v1 .gv1-cats__icon {
+	display: inline-flex;
+	flex: 0 0 42px;
+	align-items: center;
+	justify-content: center;
+	height: 42px;
+	border-radius: 10px;
+	background: var(--g-green-soft);
+	color: var(--g-green-ink);
+}
+
+body.grupsity-design-v1 .gv1-cats__icon .gv1-icon {
+	width: 22px;
+	height: 22px;
+}
+
+body.grupsity-design-v1 .gv1-cats__text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+body.grupsity-design-v1 .gv1-cats__text strong {
+	color: var(--g-ink);
+	font-size: 18px;
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+body.grupsity-design-v1 .gv1-cats__text span {
+	color: var(--g-gray);
+	font-size: 13px;
+}
+
+body.grupsity-design-v1 .gv1-cats__arrow {
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+	color: var(--g-gray);
+	transition: color 0.2s, transform 0.2s;
+}
+
+body.grupsity-design-v1 .gv1-cats__main:hover .gv1-cats__arrow {
+	color: var(--g-green-ink);
+	transform: translateX(3px);
+}
+
+/* Subcategorías como etiquetas */
+body.grupsity-design-v1 .gv1-cats__children {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0 18px 18px;
+	list-style: none;
+}
+
+body.grupsity-design-v1 .gv1-cats__children li {
+	display: flex;
+	margin: 0;
+	padding: 0;
+}
+
+body.grupsity-design-v1 .gv1-cats__children a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 34px;
+	padding: 6px 12px;
+	border: 1px solid var(--g-line);
+	border-radius: 999px;
+	background: var(--g-paper);
+	color: var(--g-ink) !important;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none !important;
+	transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+body.grupsity-design-v1 .gv1-cats__children a:hover {
+	border-color: var(--g-green);
+	background: var(--g-green-soft);
+	color: var(--g-green-ink) !important;
+}
+
+body.grupsity-design-v1 .gv1-cats__children span {
+	color: var(--g-gray);
+	font-weight: 400;
+}
+
+@media (max-width: 767px) {
+	body.grupsity-design-v1 .gv1-cpage__intro {
+		padding: 18px 16px;
+	}
+
+	body.grupsity-design-v1 .gv1-cpage__actions,
+	body.grupsity-design-v1 .gv1-cpage__btn {
+		width: 100%;
+	}
+
+	body.grupsity-design-v1 .gv1-cpage__btn {
+		justify-content: center;
+	}
+
+	body.grupsity-design-v1 .gv1-cats {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	body.grupsity-design-v1 .gv1-cats__img {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.grupsity-design-v1 .gv1-cats__img img,
+	body.grupsity-design-v1 .gv1-cats__arrow {
+		transition: none;
+		transform: none !important;
+	}
+}

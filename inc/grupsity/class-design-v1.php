@@ -97,6 +97,9 @@ class Grupsity_Design_V1 {
 		if ( '' === $url ) {
 			return '';
 		}
+		if ( '{categorias}' === $url ) {
+			return class_exists( 'Grupsity_Categories_Page' ) ? Grupsity_Categories_Page::url() : '';
+		}
 
 		return 0 === strpos( $url, '/' ) ? home_url( $url ) : $url;
 	}
@@ -389,6 +392,20 @@ class Grupsity_Design_V1 {
 		return preg_match( '/uncategori|sin-categor/', $key ) ? array( $id ) : array();
 	}
 
+	/**
+	 * Último enlace de los menús de categorías: la página de categorías si existe
+	 * (Grupsity_Categories_Page); si no, la tienda.
+	 *
+	 * @return string[] URL y texto.
+	 */
+	private static function all_link() {
+		if ( class_exists( 'Grupsity_Categories_Page' ) && Grupsity_Categories_Page::page_id() ) {
+			return array( Grupsity_Categories_Page::url(), 'Ver todas las categorías' );
+		}
+
+		return array( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ), 'Ver toda la tienda' );
+	}
+
 	/** Hijas con productos de una categoría, en el orden del admin. */
 	private static function child_categories( $parent_id ) {
 		$children = get_terms(
@@ -414,8 +431,8 @@ class Grupsity_Design_V1 {
 			return $html;
 		}
 		$out = '<ul class="menu gv1-mcats">' . self::mobile_category_items( $cats, 0 );
-		$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
-		$out .= sprintf( '<li class="menu-item gv1-mcats__all"><a href="%s"><span class="gv1-mcats__icon">%s</span><span class="gv1-mcats__name">Ver toda la tienda</span></a></li>', esc_url( $shop ), self::icon( 'bag' ) );
+		list( $all_url, $all_label ) = self::all_link();
+		$out .= sprintf( '<li class="menu-item gv1-mcats__all"><a href="%s"><span class="gv1-mcats__icon">%s</span><span class="gv1-mcats__name">%s</span></a></li>', esc_url( $all_url ), self::icon( 'bag' ), esc_html( $all_label ) );
 
 		return $out . '</ul>';
 	}
@@ -487,11 +504,12 @@ class Grupsity_Design_V1 {
 			}
 			echo '</li>';
 		}
-		$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+		list( $all_url, $all_label ) = self::all_link();
 		printf(
-			'<li class="menu-item gv1-dcats__all"><a href="%s"><span class="gv1-dcats__icon">%s</span><span class="gv1-dcats__name">Ver toda la tienda</span></a></li>',
-			esc_url( $shop ),
-			self::icon( 'bag' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			'<li class="menu-item gv1-dcats__all"><a href="%s"><span class="gv1-dcats__icon">%s</span><span class="gv1-dcats__name">%s</span></a></li>',
+			esc_url( $all_url ),
+			self::icon( 'bag' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			esc_html( $all_label )
 		);
 		echo '</ul>';
 
