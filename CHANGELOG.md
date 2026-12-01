@@ -4,6 +4,20 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [Sin publicar]
+
+### 🐛 Corregido
+- Buscador de la cabecera: seguía diciendo «I'm shopping for...». El valor por defecto llega con el apóstrofo como entidad (`I&#039;m`) y no se reconocía; ahora sale «Busca tu marca favorita».
+- Textos en inglés traducidos:
+  - Cabecera: «All» → «Todas»; carrito vacío → «No hay productos en el carrito.».
+  - Menú móvil: «Main Menu» → «Menú».
+  - Migas de pan: «Home» → «Inicio».
+  - Búsqueda: «Search Results for» → «Resultados de búsqueda para».
+  - Catálogo: «Products found» → «productos encontrados», «View» → «Vista», «Filter Products» → «Filtrar productos».
+  - Etiqueta «Out Of Stock» → «Agotado».
+  - Ficha: avisos del zoom de la foto y «1 of 5 stars»… de las estrellas → «1 de 5 estrellas»….
+  - Mi cuenta: «Log In Your Account», «Register An Account», «Log in», «Username».
+
 ## [1.2.4] - 2026-11-30
 
 ### 🐛 Corregido

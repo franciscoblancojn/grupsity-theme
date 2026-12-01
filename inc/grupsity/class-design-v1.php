@@ -128,7 +128,11 @@ class Grupsity_Design_V1 {
 				// Sin theme_mods sale el texto por defecto en inglés.
 				return ! $value || 'Shop By Department' === $value ? 'Categorías' : $value;
 			case 'custom_search_text':
-				return ! $value || "I'm shopping for..." === $value ? 'Busca tu marca favorita' : $value;
+				// El valor por defecto pasa por esc_html__ y llega como «I&#039;m shopping for...».
+				return ! $value || "I'm shopping for..." === html_entity_decode( $value, ENT_QUOTES ) ? 'Busca tu marca favorita' : $value;
+			case 'header_menu_panel_mobile_title':
+				// Cabecera del menú lateral de la versión móvil.
+				return ! $value || 'Main Menu' === $value ? 'Menú' : $value;
 			case 'footer_payment_images':
 				// martfury_footer_payments() no salta las imágenes vacías (la condición usa && en
 				// lugar de ||) e imprime <img src="">: en el footer salía un punto blanco.
