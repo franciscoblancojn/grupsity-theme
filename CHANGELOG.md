@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.1] - 2026-11-30
+
+### 🐛 Corregido
+- **Página de categorías con 404** en `/tienda/categorias/`. La página existía (con `?pagename=tienda/categorias` cargaba), pero las reglas de URL de los productos y categorías sin base (Premmerce Permalink Manager / WooCommerce) capturaban `tienda/…` antes que las de páginas y buscaban un producto llamado «categorias». Ahora, si la ruta pedida es exactamente la de la página de categorías, el tema carga esa página (filtro `request`). No cambia reglas ni ajustes del sitio.
+
 ## [1.2.0] - 2026-11-30
 
 ### ✨ Añadido

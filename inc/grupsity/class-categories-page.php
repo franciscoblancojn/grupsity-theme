@@ -30,12 +30,39 @@ class Grupsity_Categories_Page {
 	public static function init() {
 		add_filter( 'theme_page_templates', array( __CLASS__, 'register_template' ) );
 		add_action( 'admin_post_grupsity_categories_page', array( __CLASS__, 'handle_create' ) );
+		add_filter( 'request', array( __CLASS__, 'fix_request' ) );
 		if ( 'v1' !== Grupsity_Designs::current() ) {
 			return;
 		}
 		add_filter( 'template_include', array( __CLASS__, 'template_include' ), 100 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_filter( 'elementor/frontend/the_content', array( __CLASS__, 'home_shop_links' ) );
+	}
+
+	/**
+	 * /tienda/categorias/ daba 404: las reglas de URL de los productos y categorías sin base
+	 * (Premmerce Permalink Manager / WooCommerce) capturan «tienda/…» antes que las de páginas y
+	 * buscan un producto o categoría «categorias». Si la ruta pedida es exactamente la de la
+	 * página de categorías, se carga la página. No toca las reglas guardadas (sin flush).
+	 */
+	public static function fix_request( $vars ) {
+		if ( is_admin() || empty( $_SERVER['REQUEST_URI'] ) ) {
+			return $vars;
+		}
+		$path = trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$home = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+		if ( '' !== $home && 0 === strpos( $path, $home . '/' ) ) {
+			$path = substr( $path, strlen( $home ) + 1 );
+		}
+		if ( '' === $path ) {
+			return $vars;
+		}
+		$id = self::page_id();
+		if ( ! $id || rawurldecode( $path ) !== get_page_uri( $id ) ) {
+			return $vars;
+		}
+
+		return array( 'pagename' => get_page_uri( $id ) );
 	}
 
 	public static function register_template( $templates ) {
