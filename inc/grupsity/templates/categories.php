@@ -56,15 +56,7 @@ get_header();
 				foreach ( $sections as $section ) :
 					$term     = $section['term'];
 					$link     = get_term_link( $term );
-					$children = get_terms(
-						array(
-							'taxonomy'   => 'product_cat',
-							'parent'     => $term->term_id,
-							'hide_empty' => true,
-							'menu_order' => 'ASC',
-						)
-					);
-					$children = is_wp_error( $children ) ? array() : $children;
+					$children = Grupsity_Categories_Page::children( $term );
 					?>
 					<li class="gv1-cats__card">
 						<a class="gv1-cats__main" href="<?php echo esc_url( $link ); ?>">

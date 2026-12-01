@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.4] - 2026-11-30
+
+### 🐛 Corregido
+- Página de categorías: **Joyas** mostraba solo «Mujer (35)». Si una sección tiene una única subcategoría con subcategorías propias, la tarjeta muestra esas (Aretes, Brazaletes, Collares, Pendientes).
+
 ## [1.2.3] - 2026-11-30
 
 ### 🔄 Cambiado

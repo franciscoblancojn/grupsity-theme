@@ -170,6 +170,38 @@ class Grupsity_Categories_Page {
 		return '' !== $total && false !== $total ? max( (int) $total, (int) $term->count ) : (int) $term->count;
 	}
 
+	/**
+	 * Subcategorías (con productos) que se muestran en la tarjeta. Si la sección tiene una sola
+	 * subcategoría y esta tiene las suyas (Joyas → Mujer → Aretes, Brazaletes…), se muestran las
+	 * de ese nivel, que son las que sirven para elegir.
+	 *
+	 * @return WP_Term[]
+	 */
+	public static function children( $term ) {
+		$children = self::direct_children( $term->term_id );
+		if ( 1 === count( $children ) ) {
+			$grandchildren = self::direct_children( $children[0]->term_id );
+			if ( $grandchildren ) {
+				return $grandchildren;
+			}
+		}
+
+		return $children;
+	}
+
+	private static function direct_children( $parent_id ) {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'parent'     => $parent_id,
+				'hide_empty' => true,
+				'menu_order' => 'ASC',
+			)
+		);
+
+		return is_wp_error( $terms ) ? array() : array_values( $terms );
+	}
+
 	/** Imagen de la tarjeta: miniatura de la categoría o foto del producto más reciente. */
 	public static function image( $term ) {
 		$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
