@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.3] - 2026-11-30
+
+### 🔄 Cambiado
+- Franja superior (diseño V1): el aviso de ejemplo pasa de «Entrega gratuita en todas tus compras» a «Entrega en todas tus compras».
+
 ## [1.2.2] - 2026-11-30
 
 ### 🔄 Cambiado
