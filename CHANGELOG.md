@@ -4,6 +4,16 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.6] - 2026-12-02
+
+### 🐛 Corregido
+- **Menú ☰ en el celular** (el del header junto al buscador): mostraba el menú de WordPress, que solo tenía «Relojes» con un «+». Ahora muestra lo mismo que el panel «Categorías»:
+  - las categorías con su ícono, las flechas y «Ver todo …»;
+  - «Ver todas las categorías»;
+  - debajo, los enlaces de la barra de menú que no son categorías (Seguimiento de pedidos, TeDotamos).
+
+  El encabezado «Menú» queda blanco como el del panel. Filtro nuevo `grupsity_mobile_primary_menu` en `martfury_off_canvas_mobile_menu()`.
+
 ## [1.2.5] - 2026-12-01
 
 ### 🐛 Corregido

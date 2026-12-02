@@ -435,8 +435,17 @@ if ( ! function_exists( 'martfury_off_canvas_mobile_menu' ) ) :
 
 				<?php
 
+				// Grupsity: un diseño (V1) puede poner su propia lista (categorías + enlaces) en lugar
+				// del menú de WordPress, con el mismo marcado (ul.menu > li.menu-item-has-children).
+				$grupsity_menu = apply_filters( 'grupsity_mobile_primary_menu', '' );
+				if ( $grupsity_menu ) {
+					echo $grupsity_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+
 				$location = '';
-				if ( has_nav_menu( 'mobile' ) ) {
+				if ( $grupsity_menu ) {
+					$location = '';
+				} elseif ( has_nav_menu( 'mobile' ) ) {
 					$location = 'mobile';
 				} elseif ( has_nav_menu( 'shop_department' ) ) {
 					$location = 'shop_department';

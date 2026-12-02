@@ -50,6 +50,7 @@ class Grupsity_Design_V1 {
 		add_action( 'grupsity_header_nav', array( __CLASS__, 'render_nav' ) );
 		add_filter( 'grupsity_department_menu', array( __CLASS__, 'department_menu' ) );
 		add_filter( 'grupsity_mobile_category_menu', array( __CLASS__, 'mobile_category_menu' ) );
+		add_filter( 'grupsity_mobile_primary_menu', array( __CLASS__, 'mobile_primary_menu' ) );
 		add_filter( 'martfury_footer_copyright', array( __CLASS__, 'footer_copyright' ) );
 		add_filter( 'elementor/frontend/widget/should_render', array( __CLASS__, 'hide_home_slider' ), 10, 2 );
 		add_action( 'elementor/frontend/widget/after_render', array( __CLASS__, 'financing_after_slider' ) );
@@ -439,6 +440,29 @@ class Grupsity_Design_V1 {
 		$out .= sprintf( '<li class="menu-item gv1-mcats__all"><a href="%s"><span class="gv1-mcats__icon">%s</span><span class="gv1-mcats__name">%s</span></a></li>', esc_url( $all_url ), self::icon( 'bag' ), esc_html( $all_label ) );
 
 		return $out . '</ul>';
+	}
+
+	/**
+	 * Menú hamburguesa (☰) del header en pantallas pequeñas: las mismas categorías que el panel
+	 * «Categorías» y, debajo, los enlaces de la barra de menú (v1_nav) que no son categorías
+	 * (Seguimiento de pedidos, TeDotamos…). Antes salía el menú de WordPress, que solo tenía
+	 * «Relojes».
+	 */
+	public static function mobile_primary_menu( $html ) {
+		$menu = self::mobile_category_menu( '' );
+		if ( ! $menu ) {
+			return $html;
+		}
+		$links = '';
+		foreach ( self::lines( 'v1_nav', 2 ) as $item ) {
+			$url = self::url( $item[1] );
+			if ( ! $url || false !== strpos( $menu, 'href="' . esc_url( $url ) . '"' ) ) {
+				continue; // ya está en la lista de categorías
+			}
+			$links .= sprintf( '<li class="menu-item gv1-mcats__link"><a href="%s"><span class="gv1-mcats__name">%s</span></a></li>', esc_url( $url ), esc_html( $item[0] ) );
+		}
+
+		return $links ? substr( $menu, 0, -5 ) . $links . '</ul>' : $menu;
 	}
 
 	private static function mobile_category_items( $cats, $depth ) {
