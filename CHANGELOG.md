@@ -4,6 +4,19 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.7] - 2026-12-16
+
+### ✨ Agregado
+- **Categorías, marcas y tienda:** H1 visible y título propio con el nombre completo («Relojes Elegantes para Hombre», «Joyas Michael Kors») y meta description cuando no hay una. Los nombres y las URL no cambian, y lo escrito en Rank Math se respeta. En el celular queda un solo H1.
+- **Portada:** título y meta description propios (si Rank Math no tiene unos) y un H1 que dice qué se vende; el nombre del sitio junto al logo deja de ser H1.
+- **Schema de producto:** marca, referencia (`mpn`) y código de barras si existe; el nombre va sin « - Grupsity.Com».
+- **`/llms.txt`** propio con categorías, marcas y páginas de información.
+- **Redirección 301** cuando se cambia el slug de una categoría o marca.
+
+### 🔧 Cambiado
+- `noindex` y fuera del sitemap: carrito, cuenta, comparar, lista de deseos y sus duplicadas, páginas de demostración o con texto de relleno, «Ofertas 5/10/15/20 %» y archivos de atributos (color, material…).
+- Las páginas salen sin schema `Article` ni `Person`.
+
 ## [1.2.6] - 2026-12-02
 
 ### 🐛 Corregido

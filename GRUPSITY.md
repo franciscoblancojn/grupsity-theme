@@ -35,6 +35,10 @@ Se actualiza solo desde nuestro repo: `https://github.com/franciscoblancojn/grup
 | `css/grupsity.css` | Botón «Cargando más productos» del scroll infinito (con cualquier diseño) |
 | `inc/grupsity/class-product.php` | Ficha de producto: pestañas y «Marca:» en español, oculta Instagram sin token, «Productos relacionados»; con V1, botón de WhatsApp y % de descuento junto al precio |
 | `inc/grupsity/class-seo.php` | Portada: título «Home - Grupsity.Com» (Rank Math o WordPress) → nombre del sitio (+ eslogan si tiene uno propio). Un título SEO personalizado no se toca |
+| `inc/grupsity/class-archive-seo.php` | Categorías, marcas y tienda: nombre completo calculado con la jerarquía, H1 visible, título y meta description (solo si faltan en Rank Math); el H1 del encabezado móvil pasa a texto. Filtros `grupsity_term_full_name`, `grupsity_archive_title_suffix`, `grupsity_archive_seo_description` |
+| `inc/grupsity/class-site-seo.php` | Portada (título, descripción, H1), schema sin `Article`/`Person` en páginas, `brand`/`mpn`/`gtin` en productos, `noindex` y sitemap, `/llms.txt`. Filtros `grupsity_noindex_pages`, `grupsity_llms_txt` |
+| `inc/grupsity/class-term-redirects.php` | 301 al cambiar el slug de una categoría o marca |
+| `template-parts/logo.php` | Filtro `grupsity_site_title_tag`: en la portada el nombre del sitio no es H1 |
 | `inc/grupsity/class-translations.php` | Textos en inglés → español (gettext solo si la cadena no tiene traducción; como en TeDotamos) + «Shipment», casilla de términos y descripción de Wompi guardados en inglés |
 | `inc/grupsity/class-content.php` | Quita del contenido los shortcodes de WPBakery (`[vc_row]`…) que se veían como texto porque el plugin ya no está activo. Con WPBakery activo no hace nada |
 | `css/design-v1.css` (bloques «Mini carrito», «Carrito (página)», «Checkout» y «Pedido recibido») | Desplegable del carrito, página del carrito, checkout y gracias por tu compra como en TeDotamos, con los colores de Grupsity |

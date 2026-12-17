@@ -45,6 +45,8 @@ if ( intval( martfury_get_option( 'sticky_header' ) ) && intval( martfury_get_op
 $custom_title_tag = get_post_meta( get_the_ID(), 'site_title_tag_homepage', true );
 $custom_title_tag = empty( $custom_title_tag ) ? 'h1' : $custom_title_tag;
 $title_tag        = martfury_is_homepage() ? $custom_title_tag : 'p';
+// Grupsity: en la portada el H1 es el de Grupsity_Site_Seo::render_home_h1().
+$title_tag        = apply_filters( 'grupsity_site_title_tag', $title_tag );
 
 printf(
 	'<%1$s class="site-title"><a href="%2$s" rel="home">%3$s</a></%1$s>',
