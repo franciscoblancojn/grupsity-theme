@@ -4,6 +4,12 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.8] - 2026-12-17
+
+### 🔧 Cambiado
+- **Meta description de categorías y marcas:** cuando el término tiene texto y no hay una meta propia en Rank Math, se usan solo las frases completas que caben en 160 caracteres, en lugar del texto entero (400–550).
+- «Sobre nosotras» y «Preguntas frecuentes» ya tienen contenido real: vuelven a Google y al sitemap.
+
 ## [1.2.7] - 2026-12-16
 
 ### ✨ Agregado

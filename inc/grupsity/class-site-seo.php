@@ -32,7 +32,7 @@ class Grupsity_Site_Seo {
 		// De demostración del tema.
 		'home-mobile-with-ajax', 'home-with-ajax', 'home-mobile', 'muy-pronto', 'carrusel-de-tiendas',
 		// Con texto de relleno: quitarlas de aquí cuando tengan contenido real.
-		'preguntas-frecuentes', 'sobre-nosotras', 'ofertas-del-dia',
+		'ofertas-del-dia',
 	);
 
 	const LLMS_CACHE = 'grupsity_llms_txt';

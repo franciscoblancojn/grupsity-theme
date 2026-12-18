@@ -197,7 +197,13 @@ class Grupsity_Archive_Seo {
 				: 'Tienda de relojes y joyas de marca para hombre y mujer. Filtra por marca, estilo y precio, y compra en línea con envío a toda Colombia en ' . self::BRAND . '.';
 		}
 		$term = self::term();
-		if ( ! $term || $term->count < 1 || '' !== trim( (string) $description ) ) {
+		if ( $term && '' !== trim( (string) $description ) ) {
+			// Sin una propia en Rank Math, la meta es la descripción completa del término (400–550 caracteres):
+			// se deja en frases completas que quepan en el resultado de Google.
+			$custom = '' !== trim( (string) get_term_meta( $term->term_id, 'rank_math_description', true ) );
+			return $custom ? $description : self::shorten( $description );
+		}
+		if ( ! $term || $term->count < 1 ) {
 			return $description;
 		}
 		$new = sprintf(
@@ -208,5 +214,28 @@ class Grupsity_Archive_Seo {
 		);
 
 		return (string) apply_filters( 'grupsity_archive_seo_description', $new, $term );
+	}
+
+	/**
+	 * Frases completas hasta $max caracteres; si la primera ya es más larga, se corta por palabra con «…».
+	 */
+	public static function shorten( $text, $max = 160 ) {
+		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) ) );
+		if ( mb_strlen( $text ) <= $max ) {
+			return $text;
+		}
+		$out = '';
+		foreach ( preg_split( '/(?<=[.!?])\s+/u', $text ) as $sentence ) {
+			$next = '' === $out ? $sentence : $out . ' ' . $sentence;
+			if ( mb_strlen( $next ) > $max ) {
+				break;
+			}
+			$out = $next;
+		}
+		if ( '' === $out ) {
+			$out = mb_substr( $text, 0, $max - 1 );
+			$out = preg_replace( '/\s+\S*$/u', '', $out ) . '…';
+		}
+		return $out;
 	}
 }
