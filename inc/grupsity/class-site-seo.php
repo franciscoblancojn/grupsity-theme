@@ -50,6 +50,7 @@ class Grupsity_Site_Seo {
 		add_filter( 'rank_math/json_ld', array( __CLASS__, 'json_ld' ), 99 );
 		add_filter( 'grupsity_site_title_tag', array( __CLASS__, 'site_title_tag' ) );
 		add_action( 'martfury_after_header', array( __CLASS__, 'render_home_h1' ), 20 );
+		add_action( 'template_redirect', array( __CLASS__, 'start_single_h1' ), 99 );
 		add_action( 'init', array( __CLASS__, 'serve_llms_txt' ), 1 );
 		foreach ( array( 'edited_term', 'created_term', 'delete_term', 'save_post_page', 'switch_theme' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'clear_llms_cache' ) );
@@ -282,5 +283,30 @@ class Grupsity_Site_Seo {
 		}
 
 		return $out . "## Opcional\n\n" . self::line( 'Mapa del sitio', home_url( '/sitemap_index.xml' ) );
+	}
+
+	/**
+	 * En móvil, Martfury pone el título de la página en un H1 dentro de la barra superior («header-go-back»).
+	 * Si la página ya tiene su propio H1 (productos, políticas, «Sobre nosotras»…), ese pasa a texto para que haya uno solo.
+	 * En páginas sin otro H1 (Contacto, blog) se deja como está.
+	 */
+	public static function start_single_h1() {
+		if ( is_admin() || is_feed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+		ob_start( array( __CLASS__, 'single_h1' ) );
+	}
+
+	public static function single_h1( $html ) {
+		if ( false === strpos( $html, 'header-go-back' ) || substr_count( strtolower( $html ), '<h1' ) < 2 ) {
+			return $html;
+		}
+
+		return (string) preg_replace(
+			'#(<a\b[^>]*class="header-go-back[^"]*"[^>]*>\s*<i\b[^>]*></i>)\s*<h1>(.*?)</h1>#s',
+			'$1<span class="grupsity-mobile-title">$2</span>',
+			$html,
+			1
+		);
 	}
 }

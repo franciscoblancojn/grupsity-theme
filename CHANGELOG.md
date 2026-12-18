@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.9] - 2026-12-17
+
+### 🐛 Corregido
+- **Un solo H1 en móvil:** la barra superior de Martfury repetía el título como H1 en productos, políticas y páginas con su propio título. Ahora pasa a texto cuando la página ya tiene otro H1 (en Contacto y el blog, donde es el único, se deja).
+
 ## [1.2.8] - 2026-12-17
 
 ### 🔧 Cambiado
