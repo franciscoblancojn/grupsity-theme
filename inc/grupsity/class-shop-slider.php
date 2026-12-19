@@ -26,9 +26,9 @@ class Grupsity_Shop_Slider {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_enqueue' ) );
 	}
 
-	/** ¿Estamos en la tienda (primera página) o en la página de categorías? */
+	/** ¿Tienda, cualquier categoría de producto (primera página) o la página de categorías? */
 	public static function is_target() {
-		if ( function_exists( 'is_shop' ) && is_shop() && ! is_search() && ! is_paged() ) {
+		if ( ! is_search() && ! is_paged() && ( ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_category' ) && is_product_category() ) ) ) {
 			return true;
 		}
 
@@ -220,7 +220,7 @@ class Grupsity_Shop_Slider {
 		<tr>
 			<th scope="row">Slider de la tienda</th>
 			<td>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[shop_slider_on]" value="1" <?php checked( 1, (int) Grupsity_Admin::get_option( 'shop_slider_on' ) ); ?>> <strong>Mostrar el slider</strong> en <code>/tienda/</code> y <code>/tienda/categorias/</code></label></p>
+				<p><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[shop_slider_on]" value="1" <?php checked( 1, (int) Grupsity_Admin::get_option( 'shop_slider_on' ) ); ?>> <strong>Mostrar el slider</strong> en <code>/tienda/</code>, <code>/tienda/categorias/</code> y todas las categorías de producto</label></p>
 				<p class="description">Sale entre el título (o las migas de pan, si la página no tiene título) y el contenido. Desmarcar lo oculta sin borrar las imágenes.</p>
 				<p><label>Cambiar de imagen cada <input type="number" min="0" max="30" step="1" name="<?php echo esc_attr( $name ); ?>[shop_slider_secs]" value="<?php echo esc_attr( Grupsity_Admin::get_option( 'shop_slider_secs' ) ); ?>" class="small-text"> segundos</label> <span class="description">(0 = sin avance automático)</span></p>
 				<p><label for="grupsity-shop-slider"><strong>Imágenes</strong> — una línea por imagen: <code>imagen|enlace|texto alternativo</code> (enlace y texto son opcionales)</label></p>

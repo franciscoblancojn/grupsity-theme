@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.3] - 2026-12-19
+
+### ✨ Agregado
+- **Slider de la tienda en todas las categorías de producto**, no solo en `/tienda/` y `/tienda/categorias/` (primera página de cada categoría).
+
 ## [1.3.2] - 2026-12-19
 
 ### 🐛 Corregido
