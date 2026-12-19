@@ -13,6 +13,9 @@
  * - Casilla de términos del checkout guardada como «I have read and agree to the website
  *   [terms]» (WooCommerce → Ajustes → Avanzado / Personalizar → WooCommerce → Finalizar compra).
  * - Descripción por defecto de la pasarela Wompi «Pay via Wompi gateway.».
+ * - Etiqueta de accesibilidad del acordeón anidado de Elementor (texto fijo en el código, no traducible).
+ *
+ * Plurales (ngettext): `PLURALS`, con la forma plural original como clave.
  * Si se cambian en sus ajustes a otro texto, se respeta.
  *
  * @package Grupsity
@@ -25,7 +28,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Grupsity_Translations {
 
 	/** Dominios a los que se aplica. */
-	const DOMAINS = array( 'martfury', 'woocommerce', 'wcboost-wishlist', 'wcboost-products-compare' );
+	const DOMAINS = array( 'martfury', 'martfury-addons', 'woocommerce', 'wcboost-wishlist', 'wcboost-products-compare' );
+
+	/** Plural original => array( singular, plural ) traducidos. */
+	const PLURALS = array(
+		'%s products' => array( '%s producto', '%s productos' ), // contador de la página de marcas (Martfury Addons)
+	);
+
+	const ACCORDION_LABEL = 'Accordion. Open links with Enter or Space, close with Escape, and navigate with Arrow Keys';
 
 	const STRINGS = array(
 		// Checkout y carrito.
@@ -73,6 +83,13 @@ class Grupsity_Translations {
 		'Category'                        => 'Categoría',
 		'Back to'                         => 'Volver a',
 		'Not Found'                       => 'No encontrado',
+		'All Categories'                  => 'Todas las categorías', // widget de categorías (Martfury Addons)
+		// Página 404 y búsqueda sin resultados.
+		'ohh! page not found'             => '¡Uy! No encontramos esta página',
+		"It seems we can't find what you're looking for. Perhaps searching can help or go back to " => 'No encontramos lo que buscas. Prueba con el buscador o vuelve a ',
+		'Homepage'                        => 'la página de inicio',
+		'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.' => 'No encontramos lo que buscas. Prueba con otras palabras en el buscador.',
+		'Your Recently Viewed Products'   => 'Productos que viste recientemente',
 		// Catálogo y fichas.
 		'Search Results for'              => 'Resultados de búsqueda para',
 		'Products found'                  => 'productos encontrados',
@@ -97,6 +114,13 @@ class Grupsity_Translations {
 		'Add a review'                    => 'Escribe una reseña',
 		'Be the first to review &ldquo;%s&rdquo;' => 'Sé el primero en opinar sobre &ldquo;%s&rdquo;',
 		'Your rating of this product'     => 'Tu calificación',
+		'Rate&hellip;'                    => 'Califica&hellip;',
+		'Perfect'                         => 'Excelente',
+		'Good'                            => 'Bueno',
+		'Average'                         => 'Regular',
+		'Not that bad'                    => 'No está mal',
+		'Very poor'                       => 'Muy malo',
+		'Brand:'                          => 'Marca:',
 		'Write your review here...'       => 'Escribe tu reseña aquí…',
 		'Name'                            => 'Nombre',
 		'Submit'                          => 'Enviar',
@@ -124,6 +148,7 @@ class Grupsity_Translations {
 		'Compare'                         => 'Comparar',
 		'Compare %s'                      => 'Comparar %s',
 		'Compare products'                => 'Comparar productos',
+		'There is no product to compare.' => 'No hay productos para comparar.',
 		'Return to shop'                  => 'Volver a la tienda',
 		// Mi cuenta.
 		'Username or email address'       => 'Usuario o correo electrónico',
@@ -144,6 +169,8 @@ class Grupsity_Translations {
 			return; // solo el sitio (y sus respuestas AJAX, p. ej. el checkout al recalcular)
 		}
 		add_filter( 'gettext', array( __CLASS__, 'translate' ), 20, 3 );
+		add_filter( 'ngettext', array( __CLASS__, 'translate_plural' ), 20, 5 );
+		add_filter( 'elementor/widget/render_content', array( __CLASS__, 'accordion_label' ), 20, 2 );
 		add_filter( 'woocommerce_shipping_package_name', array( __CLASS__, 'shipping_package_name' ), 99 );
 		add_filter( 'woocommerce_get_terms_and_conditions_checkbox_text', array( __CLASS__, 'terms_checkbox_text' ), 20 );
 		add_filter( 'woocommerce_gateway_description', array( __CLASS__, 'gateway_description' ), 20, 2 );
@@ -155,6 +182,20 @@ class Grupsity_Translations {
 		}
 
 		return $translation;
+	}
+
+	public static function translate_plural( $translation, $single, $plural, $number, $domain ) {
+		if ( isset( self::PLURALS[ $plural ] ) && in_array( $domain, self::DOMAINS, true ) && in_array( $translation, array( $single, $plural ), true ) ) {
+			return self::PLURALS[ $plural ][ 1 === (int) $number ? 0 : 1 ];
+		}
+
+		return $translation;
+	}
+
+	public static function accordion_label( $content, $widget = null ) {
+		return false !== strpos( (string) $content, self::ACCORDION_LABEL )
+			? str_replace( self::ACCORDION_LABEL, 'Acordeón. Abre con Enter o Espacio, cierra con Escape y muévete con las flechas', $content )
+			: $content;
 	}
 
 	public static function shipping_package_name( $name ) {

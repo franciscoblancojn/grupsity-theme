@@ -4,6 +4,19 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.12] - 2026-12-19
+
+### 🐛 Corregido
+- **Textos que salían en inglés** (`class-translations.php`):
+  - «All Categories» del widget de categorías → «Todas las categorías».
+  - Contador de la página de marcas «158 products» → «158 productos» (nuevo filtro `ngettext` y constante `PLURALS`).
+  - Página 404 y búsqueda sin resultados («ohh! page not found», «It seems we can't find…», «Homepage»).
+  - Opciones de calificación de las reseñas (Perfect, Good, Average, Not that bad, Very poor).
+  - «Brand:» en la vista rápida → «Marca:».
+  - «There is no product to compare.» y «Your Recently Viewed Products».
+  - Etiqueta de accesibilidad del acordeón de Elementor de las fichas (texto fijo, no traducible: se reemplaza al renderizar).
+- Se agrega el dominio `martfury-addons` a los traducidos.
+
 ## [1.2.11] - 2026-12-18
 
 ### 🐛 Corregido
