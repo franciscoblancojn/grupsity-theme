@@ -30,6 +30,9 @@ class Grupsity_Admin {
 		'v1_hide_home_slider' => 1, // diseño V1: ocultar el slider de banners de la portada
 		'v1_home_sections' => '', // diseño V1: secciones por categoría de la portada (Grupsity_Home_Sections)
 		'v1_categories_sections' => '', // diseño V1: secciones de la página de categorías (Grupsity_Categories_Page)
+		'shop_slider_on'   => 0, // slider de imágenes de /tienda/ y /tienda/categorias/ (Grupsity_Shop_Slider)
+		'shop_slider_secs' => 5,
+		'shop_slider'      => '', // una línea por imagen: imagen|enlace|texto alternativo
 		'catalog_nav'   => 'infinite', // ver Grupsity_Catalog::NAV_CHOICES
 		'home_gap'        => 24, // portada: espacio entre secciones (px), escritorio
 		'home_gap_mobile' => 16, // y celular
@@ -85,6 +88,9 @@ class Grupsity_Admin {
 			'v1_hide_home_slider' => empty( $input['v1_hide_home_slider'] ) ? 0 : 1,
 			'v1_home_sections' => isset( $input['v1_home_sections'] ) ? sanitize_textarea_field( $input['v1_home_sections'] ) : '',
 			'v1_categories_sections' => isset( $input['v1_categories_sections'] ) ? sanitize_textarea_field( $input['v1_categories_sections'] ) : '',
+			'shop_slider_on'   => empty( $input['shop_slider_on'] ) ? 0 : 1,
+			'shop_slider_secs' => isset( $input['shop_slider_secs'] ) && is_numeric( $input['shop_slider_secs'] ) ? min( 30, max( 0, (int) $input['shop_slider_secs'] ) ) : self::DEFAULTS['shop_slider_secs'],
+			'shop_slider'      => isset( $input['shop_slider'] ) ? sanitize_textarea_field( $input['shop_slider'] ) : '',
 			'catalog_nav'   => isset( $input['catalog_nav'], Grupsity_Catalog::NAV_CHOICES[ $input['catalog_nav'] ] ) ? $input['catalog_nav'] : '',
 			'home_gap'        => self::sanitize_px( $input, 'home_gap' ),
 			'home_gap_mobile' => self::sanitize_px( $input, 'home_gap_mobile' ),
@@ -332,6 +338,7 @@ class Grupsity_Admin {
 						<p class="description">Tienda, categorías, marcas y búsqueda. Con scroll infinito, al llegar al final se cargan los productos de la página siguiente (sin JavaScript, o para los buscadores, es un enlace normal).</p>
 					</td>
 				</tr>
+				<?php Grupsity_Shop_Slider::render_admin_fields( $name ); ?>
 				<tr>
 					<th scope="row">Portada: espacio entre secciones</th>
 					<td>

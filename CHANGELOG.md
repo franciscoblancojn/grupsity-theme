@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.0] - 2026-12-19
+
+### ✨ Agregado
+- **Slider de imágenes en la tienda** (`class-shop-slider.php`): en `/tienda/` y `/tienda/categorias/`, entre el título (o las migas de pan) y el contenido. Se activa/desactiva en Apariencia → Grupsity → General → «Slider de la tienda», con segundos entre imágenes y la lista de imágenes (ID de la biblioteca o URL, enlace y texto alternativo; botón «Elegir de la biblioteca»). Flechas, puntos, avance automático con pausa al pasar el ratón y respeto a «reducir movimiento». Funciona con cualquier diseño.
+
 ## [1.2.12] - 2026-12-19
 
 ### 🐛 Corregido
