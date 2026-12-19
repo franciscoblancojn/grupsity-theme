@@ -23,6 +23,7 @@ class Grupsity_Shop_Slider {
 	public static function init() {
 		add_action( 'martfury_after_header', array( __CLASS__, 'render' ), 15 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 21 );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_enqueue' ) );
 	}
 
 	/** ¿Estamos en la tienda (primera página) o en la página de categorías? */
@@ -65,6 +66,13 @@ class Grupsity_Shop_Slider {
 			return;
 		}
 		wp_add_inline_style( 'grupsity', self::css() );
+	}
+
+	/** Biblioteca de medios (wp.media) solo en la página de ajustes del tema. */
+	public static function admin_enqueue( $hook ) {
+		if ( 'appearance_page_' . Grupsity_Admin::PAGE === $hook ) {
+			wp_enqueue_media();
+		}
 	}
 
 	public static function render() {
@@ -202,7 +210,6 @@ class Grupsity_Shop_Slider {
 
 	/** Bloque de ajustes (Apariencia → Grupsity → General). */
 	public static function render_admin_fields( $name ) {
-		wp_enqueue_media();
 		?>
 		<tr>
 			<th scope="row">Slider de la tienda</th>
@@ -220,9 +227,13 @@ class Grupsity_Shop_Slider {
 				(function () {
 					var btn = document.getElementById('grupsity-shop-slider-pick');
 					var area = document.getElementById('grupsity-shop-slider');
-					if (!btn || !area || !window.wp || !wp.media) { return; }
+					if (!btn || !area) { return; }
 					var frame;
 					btn.addEventListener('click', function () {
+						if (!window.wp || !wp.media) {
+							alert('No cargó la biblioteca de medios. Recarga la página (Ctrl+F5) e inténtalo de nuevo.');
+							return;
+						}
 						if (!frame) {
 							frame = wp.media({ title: 'Imágenes del slider', button: { text: 'Añadir al slider' }, library: { type: 'image' }, multiple: true });
 							frame.on('select', function () {

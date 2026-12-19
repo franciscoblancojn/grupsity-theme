@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.1] - 2026-12-19
+
+### 🐛 Corregido
+- **Slider de la tienda:** el botón «Elegir de la biblioteca…» no hacía nada porque el script buscaba `wp.media` antes de que cargara. Ahora la biblioteca de medios se encola en la página de ajustes del tema y se comprueba al hacer clic (`class-shop-slider.php`).
+
 ## [1.3.0] - 2026-12-19
 
 ### ✨ Agregado
