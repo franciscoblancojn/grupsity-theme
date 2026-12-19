@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.2] - 2026-12-19
+
+### 🐛 Corregido
+- **Título de `/tienda/` y `/tienda/categorias/`:** se quita el relleno grande (115 px arriba en la página de categorías, 40 px en la tienda) para que el título quede cerca de las migas de pan y del slider.
+
 ## [1.3.1] - 2026-12-19
 
 ### 🐛 Corregido

@@ -62,10 +62,16 @@ class Grupsity_Shop_Slider {
 	}
 
 	public static function enqueue() {
-		if ( ! self::is_target() || ! self::enabled() ) {
+		if ( ! self::is_target() ) {
 			return;
 		}
-		wp_add_inline_style( 'grupsity', self::css() );
+		// Título más pegado a las migas y al contenido (Martfury le pone 115 px arriba en las páginas).
+		$css = 'body .page-header-page .entry-title{padding-top:16px;padding-bottom:12px}'
+			. 'body .page-header-catalog .page-title{padding-top:16px;padding-bottom:12px}';
+		if ( self::enabled() ) {
+			$css .= self::css();
+		}
+		wp_add_inline_style( 'grupsity', $css );
 	}
 
 	/** Biblioteca de medios (wp.media) solo en la página de ajustes del tema. */
