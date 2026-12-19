@@ -69,11 +69,14 @@ class Grupsity_Product {
 	}
 
 	/**
-	 * Cabecera de la versión móvil en la ficha: «Back to Category» → «Volver a Relojes» (la
-	 * categoría a la que lleva el enlace). Si el título es otro (p. ej. el del producto), no se toca.
+	 * Cabecera de la versión móvil en la ficha: «Back to Category» / «Volver a Categoría» → «Volver a Relojes»
+	 * (la categoría a la que lleva el enlace). Se reconoce en inglés y traducido. Si el título es otro
+	 * (p. ej. el del producto), no se toca.
 	 */
 	public static function mobile_header_title( $title ) {
-		if ( ! is_singular( 'product' ) || false === strpos( (string) $title, 'Back to' ) ) {
+		$title = (string) $title;
+		$back  = '<label>' . esc_html__( 'Back to', 'martfury' ) . '</label>';
+		if ( ! is_singular( 'product' ) || ( false === strpos( $title, 'Back to' ) && 0 !== strpos( $title, $back ) ) ) {
 			return $title;
 		}
 		$terms = wc_get_product_terms( get_the_ID(), 'product_cat', array( 'orderby' => 'parent' ) );

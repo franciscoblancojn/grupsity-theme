@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.10] - 2026-12-18
+
+### 🐛 Corregido
+- **Barra superior en móvil de las fichas:** decía «Volver a Categoría» porque solo se reconocía el texto en inglés («Back to»). Ahora también el traducido, y muestra la categoría real (p. ej. «Volver a Hombre»).
+
 ## [1.2.9] - 2026-12-17
 
 ### 🐛 Corregido
