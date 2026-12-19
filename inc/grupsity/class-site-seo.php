@@ -4,6 +4,8 @@
  *
  * - Portada: título y meta description si no tiene unos propios en Rank Math, y un H1 visible que dice qué se
  *   vende (el del logo, «Grupsity.Com», pasa a <p>).
+ * - Páginas de `PAGE_SEO` (por slug): título, meta description y H1 visible si no tienen unos propios en Rank Math
+ *   (Marcas no traía H1 y Contacto tomaba el correo como descripción). Filtro `grupsity_page_seo`.
  * - Schema: las páginas no son artículos, así que salen sin `Article` ni `Person`. El producto lleva `brand`,
  *   `mpn` (el SKU es la referencia del fabricante), `gtin` si WooCommerce lo tiene y su nombre sin el del sitio.
  * - `noindex` y fuera del sitemap: ofertas por porcentaje, archivos de atributos y páginas internas o de
@@ -41,6 +43,20 @@ class Grupsity_Site_Seo {
 	const HOME_H1          = 'Relojes y joyas de marca para hombre y mujer';
 	const HOME_DESCRIPTION = 'Relojes y joyas de marca para hombre y mujer: Guess, Citizen, Swatch, Bulova, Timex, Michael Kors y más. Compra en línea con envío a toda Colombia.';
 
+	/** Por slug de página: title, description y h1 (null = el de siempre). */
+	const PAGE_SEO = array(
+		'marca'    => array(
+			'title'       => 'Marcas de Relojes y Joyas en Colombia | Grupsity',
+			'description' => 'Marcas de relojes y joyas en Grupsity: Guess, Swatch, Citizen, Skechers, Timex, Bulova, Michael Kors, Casio y más, con envío a toda Colombia.',
+			'h1'          => 'Marcas de relojes y joyas',
+		),
+		'contacto' => array(
+			'title'       => null,
+			'description' => 'Contacta a Grupsity por correo o WhatsApp para resolver dudas sobre relojes, joyas, pedidos, envíos y garantías.',
+			'h1'          => null,
+		),
+	);
+
 	public static function init() {
 		add_filter( 'rank_math/frontend/title', array( __CLASS__, 'title' ), 21 );
 		add_filter( 'rank_math/frontend/description', array( __CLASS__, 'description' ), 21 );
@@ -64,13 +80,36 @@ class Grupsity_Site_Seo {
 
 	// ------------------------------------------------------------------ portada y página de categorías
 
+	/** Valor de `PAGE_SEO` para la página actual (title, description o h1), o null. */
+	public static function page_seo( $key, $meta = '' ) {
+		if ( ! is_page() || is_front_page() ) {
+			return null;
+		}
+		$post = get_queried_object();
+		$all  = (array) apply_filters( 'grupsity_page_seo', self::PAGE_SEO );
+		if ( ! $post instanceof WP_Post || empty( $all[ $post->post_name ][ $key ] ) || ( $meta && self::has_custom( $post->ID, $meta ) ) ) {
+			return null;
+		}
+
+		return (string) $all[ $post->post_name ][ $key ];
+	}
+
 	public static function title( $title ) {
-		return is_front_page() && ! self::has_custom( (int) get_option( 'page_on_front' ), 'rank_math_title' ) ? self::HOME_TITLE : $title;
+		if ( is_front_page() && ! self::has_custom( (int) get_option( 'page_on_front' ), 'rank_math_title' ) ) {
+			return self::HOME_TITLE;
+		}
+		$page = self::page_seo( 'title', 'rank_math_title' );
+
+		return null !== $page ? $page : $title;
 	}
 
 	public static function description( $description ) {
 		if ( is_front_page() && ! self::has_custom( (int) get_option( 'page_on_front' ), 'rank_math_description' ) ) {
 			return self::HOME_DESCRIPTION;
+		}
+		$page = self::page_seo( 'description', 'rank_math_description' );
+		if ( null !== $page ) {
+			return $page;
 		}
 		if ( '' === trim( (string) $description ) && Grupsity_Categories_Page::is_categories_page() ) {
 			return 'Todas las categorías de Grupsity: relojes y joyas para hombre y mujer por estilo, tipo y marca, con envío a toda Colombia.';
@@ -86,6 +125,10 @@ class Grupsity_Site_Seo {
 	public static function render_home_h1() {
 		if ( is_front_page() && ! is_paged() ) {
 			echo '<div class="grupsity-home-title"><div class="container"><h1>' . esc_html( self::HOME_H1 ) . '</h1></div></div>';
+		}
+		$page = self::page_seo( 'h1' );
+		if ( null !== $page ) {
+			echo '<div class="grupsity-home-title"><div class="container"><h1>' . esc_html( $page ) . '</h1></div></div>';
 		}
 	}
 

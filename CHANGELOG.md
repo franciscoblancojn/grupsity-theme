@@ -4,6 +4,13 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.2.11] - 2026-12-18
+
+### 🐛 Corregido
+- **Página Marcas (`/marca/`):** no tenía H1 y su título era «Marca - Grupsity.Com». Ahora tiene H1 «Marcas de relojes y joyas», título y meta description propios.
+- **Contacto:** la meta description era el correo y el teléfono pegados. Ahora es una frase que dice para qué sirve la página.
+- Ambos salen de `PAGE_SEO` en `class-site-seo.php` y solo aplican si la página no tiene título o descripción propios en Rank Math (filtro `grupsity_page_seo`).
+
 ## [1.2.10] - 2026-12-18
 
 ### 🐛 Corregido
