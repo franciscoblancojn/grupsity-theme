@@ -25,6 +25,7 @@ require_once __DIR__ . '/class-archive-seo.php';
 require_once __DIR__ . '/class-term-redirects.php';
 require_once __DIR__ . '/class-translations.php';
 require_once __DIR__ . '/class-content.php';
+require_once __DIR__ . '/class-bots.php';
 require_once __DIR__ . '/class-migration.php';
 
 Grupsity_Assets::init();
@@ -42,6 +43,7 @@ Grupsity_Archive_Seo::init();
 Grupsity_Term_Redirects::init();
 Grupsity_Translations::init();
 Grupsity_Content::init();
+Grupsity_Bots::init();
 
 // Fuera de is_admin(): "after_switch_theme" puede dispararse en la primera visita al front.
 Grupsity_Migration::init();

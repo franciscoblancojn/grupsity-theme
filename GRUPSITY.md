@@ -40,6 +40,8 @@ Se actualiza solo desde nuestro repo: `https://github.com/franciscoblancojn/grup
 | `inc/grupsity/class-site-seo.php` | Portada (título, descripción, H1), schema sin `Article`/`Person` en páginas, `brand`/`mpn`/`gtin` en productos, `noindex` y sitemap, `/llms.txt`; en móvil, el H1 de la barra superior pasa a texto si la página ya tiene otro H1. Filtros `grupsity_noindex_pages`, `grupsity_llms_txt` |
 | `inc/grupsity/class-term-redirects.php` | 301 al cambiar el slug de una categoría o marca |
 | `template-parts/logo.php` | Filtro `grupsity_site_title_tag`: en la portada el nombre del sitio no es H1 |
+| `inc/grupsity/class-bots.php` | Menos ruido de bots: el botón «Añadir al carrito» de los listados (clase `ajax_add_to_cart`) enlaza a la ficha en vez de `?add-to-cart=ID` (el clic sigue siendo AJAX) y `robots.txt` pide no rastrear filtros, ordenar, comparar y favoritos. Filtros `grupsity_loop_add_to_cart_safe_url`, `grupsity_robots_disallow` |
+| `woocommerce/single-product/sticky-product-info.php` | El botón de la barra fija enlaza a la ficha (no a `?add-to-cart=ID`); los productos externos siguen con su enlace |
 | `inc/grupsity/class-translations.php` | Textos en inglés → español (gettext solo si la cadena no tiene traducción; como en TeDotamos) + «Shipment», casilla de términos y descripción de Wompi guardados en inglés |
 | `inc/grupsity/class-content.php` | Quita del contenido los shortcodes de WPBakery (`[vc_row]`…) que se veían como texto porque el plugin ya no está activo. Con WPBakery activo no hace nada |
 | `css/design-v1.css` (bloques «Mini carrito», «Carrito (página)», «Checkout» y «Pedido recibido») | Desplegable del carrito, página del carrito, checkout y gracias por tu compra como en TeDotamos, con los colores de Grupsity |

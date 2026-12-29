@@ -48,7 +48,8 @@ if( $product->get_type() == 'external' ) {
             <div class="sc-product-cart">
                 <p class="price"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
 				<?php if ( $product->get_stock_status() != 'outofstock' ) : ?>
-                    <a href="<?php echo esc_url($product->add_to_cart_url()); ?>" target="<?php echo esc_attr( $target ); ?>" class="button <?php echo esc_attr($button_class) ?>">
+                    <?php /* Grupsity: la barra fija no enlaza a ?add-to-cart= (lo pedían los bots); el JS hace scroll al formulario. Los externos siguen con su enlace. */ ?>
+                    <a href="<?php echo esc_url( 'external' === $product->get_type() ? $product->add_to_cart_url() : $product->get_permalink() ); ?>" target="<?php echo esc_attr( $target ); ?>" class="button <?php echo esc_attr($button_class) ?>">
 						<?php
 						echo apply_filters( 'martfury_product_info_add_to_cart_text', $product->single_add_to_cart_text() );
 						?>

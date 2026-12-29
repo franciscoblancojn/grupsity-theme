@@ -4,6 +4,14 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.4] - 2026-12-28
+
+### 🛡️ Seguridad
+- **Menos ruido de bots en el catálogo** (`class-bots.php`). Los registros de Hostinger del 28-dic-2026 mostraron cientos de IPs distintas pidiendo `?add-to-cart=ID` (una petición GET agrega al carrito y se cuenta como `AddToCart` en Meta) y miles de peticiones a filtros, comparar y favoritos.
+  - El botón «Añadir al carrito» de los listados ya no enlaza a `?add-to-cart=ID`: enlaza a la ficha. El clic sigue añadiendo por AJAX (usa `data-product_id`). Solo se cambia en los botones con la clase `ajax_add_to_cart`; variables, agrupados, externos y AJAX apagado quedan igual. Filtro `grupsity_loop_add_to_cart_safe_url`.
+  - La barra fija de la ficha (`woocommerce/single-product/sticky-product-info.php`) también enlaza a la ficha (los productos externos siguen con su enlace).
+  - `robots.txt`: `Disallow` para `orderby`, `product_brand`, `min_price`, `max_price`, `filter_*`, `add_to_compare`, `remove_compare_item`, `add-to-wishlist` y `pdf-catalog`. Filtro `grupsity_robots_disallow`. Solo lo respetan los rastreadores que cumplen las reglas.
+
 ## [1.3.3] - 2026-12-19
 
 ### ✨ Agregado
