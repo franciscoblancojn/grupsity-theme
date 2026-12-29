@@ -4,6 +4,11 @@ Todos los cambios importantes del tema Grupsity. Formato basado en [Keep a Chang
 
 > ✍️ Antes de publicar, agrega arriba una sección `## [Sin publicar]` con los cambios. `npm run push-v -- patch|minor|major` la renombra a `## [X.Y.Z] - fecha`, y no publica si esa sección no existe.
 
+## [1.3.5] - 2026-12-28
+
+### 🔧 SEO
+- **301 de URLs viejas que dan 404** (`class-term-redirects.php`, mapa `legacy_map()`, filtro `grupsity_legacy_redirects`). Search Console («No se ha encontrado (404)», 3.798 páginas) lista marcas, categorías y páginas de la tienda anterior: `/Marca/relojes-bulova/`, `/relojes-casio/`, `/mujer-relojes-digitales/`, `/politica-de-cambios-y-devoluciones/`… Ahora se redirigen con 301 a su equivalente actual (`/marca/bulova/`, `/marca/casio/`, `/digital-mujer/`, `/reembolsos_devoluciones/`…), sin `/page/N/` ni filtros. Solo actúa en 404. Productos viejos y páginas sin equivalente siguen en 404.
+
 ## [1.3.4] - 2026-12-28
 
 ### 🛡️ Seguridad
